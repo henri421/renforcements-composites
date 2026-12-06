@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icone-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Renforcements composites — flexion d’une poutre renforcée, EN 1992-1-1 annexe J</title>
+    <meta
+      name="description"
+      content="Vérification d’une section de béton armé renforcée par composite collé (FRP), selon l’EN 1992-1-1:2023, annexe J : saisie, verdicts, dessins, note de calcul et exports."
+    />
+    <meta name="theme-color" content="#f7f7f6" />
+    <script type="module" crossorigin src="./assets/main-rzcrCvch.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-lCySU8HN.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div class="barre">
+      <div class="barre-corps">
+        <span class="barre-nom">webaedificium</span>
+        <div class="barre-actions">
+          <a class="barre-lien" href="https://henri421.github.io/WebAedificium/" target="_blank" rel="noopener">Suite</a>
+          <a class="barre-langue" href="en/" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="feuilles" data-role="feuilles"></div>
+
+    <header>
+      <h1>Renforcements composites</h1>
+      <p class="sous-titre">
+        Vérification d’une section de béton armé renforcée par composite collé (FRP), selon
+        l’EN 1992-1-1:2023, annexe J. Le FRCM et le confinement suivront.
+      </p>
+      <p class="avertissement">
+        L’annexe J est informative. Résultats à titre d’étude, à ne pas utiliser seuls pour justifier un ouvrage.
+      </p>
+      <p class="alerte" data-role="avertissement-2e" hidden></p>
+    </header>
+
+    <main>
+      <section id="saisie" aria-label="Saisie">
+        <form id="formulaire" autocomplete="off" novalidate>
+          <p data-role="erreur" class="erreur" role="alert" hidden></p>
+
+          <div class="generations">
+            <button type="button" data-generation="1re" aria-pressed="false" title="Section existante selon l’EN 1992-1-1:2004 ; le renfort reste calculé par l’annexe J.">1<sup>re</sup> génération</button>
+            <button type="button" data-generation="2e" aria-pressed="true" title="Section existante selon l’EN 1992-1-1:2023 ; le renfort suit l’annexe J.">2<sup>e</sup> génération</button>
+          </div>
+
+          <fieldset>
+            <legend data-aide="verification">Vérification</legend>
+            <label>
+              <span data-aide="element">Élément</span>
+              <select data-champ="element">
+                <option value="poutre">Poutre en flexion</option>
+                <option value="dalle">Dalle en flexion</option>
+                <option value="confinement" disabled>Confinement d’un poteau (phase 5)</option>
+                <option value="frcm" disabled>FRCM (phase 6)</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="section">Section existante</legend>
+            <label>
+              <span data-aide="section">Forme de la section</span>
+              <select data-champ="section">
+                <option value="rectangle">Rectangulaire</option>
+                <option value="te">En té (poutre)</option>
+                <option value="te-tendue">En té, moment négatif (table tendue)</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="b">Largeur b (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="b" />
+            </label>
+            <label>
+              <span data-aide="h">Hauteur h (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="h" />
+            </label>
+            <label>
+              <span data-aide="fck">Béton</span>
+              <select data-champ="beton">
+                <option value="C20/25">C20/25</option>
+                <option value="C25/30">C25/30</option>
+                <option value="C30/37">C30/37</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="As">Aciers tendus A<sub>s</sub> (mm²)</span>
+              <input type="text" inputmode="decimal" data-champ="As" />
+            </label>
+            <label>
+              <span data-aide="d">Hauteur utile d (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="d" />
+            </label>
+            <label>
+              <span data-aide="fyk">Acier f<sub>yk</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="fyk" />
+            </label>
+            <fieldset data-groupe="te">
+              <legend>Table (comprimée ou tendue)</legend>
+              <label>
+                <span data-aide="beff">Largeur efficace b<sub>eff</sub> (mm)</span>
+                <input type="text" inputmode="decimal" data-champ="beff" />
+              </label>
+              <label>
+                <span data-aide="ht">Épaisseur de la table h<sub>t</sub> (mm)</span>
+                <input type="text" inputmode="decimal" data-champ="ht" />
+              </label>
+            </fieldset>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="renfort">Renfort</legend>
+            <label>
+              <span data-aide="forme">Forme</span>
+              <select data-champ="forme">
+                <option value="lamelle">Lamelle préfabriquée</option>
+                <option value="tissu">Tissu imprégné in situ</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="produit">Produit</span>
+              <select data-champ="produit">
+                <option value="lamelle-cfrp-generique">Lamelle CFRP générique (exemple)</option>
+                <option value="lamelle-du-commerce">Lamelle du commerce</option>
+                <option value="tissu-du-commerce">Tissu du commerce</option>
+                <option value="libre">Saisie libre</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="nf">Nombre n<sub>f</sub></span>
+              <input type="text" inputmode="decimal" data-champ="nf" />
+            </label>
+            <label>
+              <span data-aide="bf">Largeur b<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="bf" />
+            </label>
+            <label>
+              <span data-aide="tf">Épaisseur t<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="tf" />
+            </label>
+            <label>
+              <span data-aide="Ef">Module E<sub>f</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="Ef" />
+            </label>
+            <label>
+              <span data-aide="ffuk">Résistance f<sub>fuk</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="ffuk" />
+            </label>
+            <label>
+              <span data-aide="fAtk">Colle f<sub>Atk</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="fAtk" />
+            </label>
+            <label>
+              <span data-aide="face">Face collée</span>
+              <select data-champ="face">
+                <option value="dessus">Dessus</option>
+                <option value="cote">Côté</option>
+                <option value="dessous">Dessous</option>
+              </select>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="sollicitations">Moments</legend>
+            <label>
+              <span data-aide="M0">Au collage M<sub>0</sub> (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="M0" />
+            </label>
+            <label>
+              <span data-aide="MEd">Durable M<sub>Ed</sub> (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="MEd" />
+            </label>
+            <label>
+              <span data-aide="MEdAcc">Sans renfort M<sub>Ed,acc</sub> (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="MEdAcc" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="service">État de service</legend>
+            <label>
+              <span data-aide="Mser">Moment de service M<sub>ser</sub> (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="Mser" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="ancrage">Ancrage d’extrémité</legend>
+            <label>
+              <span data-aide="lbf">Longueur collée l<sub>bf</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="lbf" />
+            </label>
+            <label>
+              <span data-aide="M0Ancrage">M<sub>0</sub> à l’ancrage (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="M0Ancrage" />
+            </label>
+            <label>
+              <span data-aide="MEdAncrage">M<sub>Ed</sub> à l’ancrage (kN·m)</span>
+              <input type="text" inputmode="decimal" data-champ="MEdAncrage" />
+            </label>
+          </fieldset>
+
+          <fieldset data-groupe="dalle">
+            <legend data-aide="dalle">Dalle</legend>
+            <label>
+              <span data-aide="entraxe">Entraxe des lamelles s<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="entraxe" />
+            </label>
+            <label>
+              <span data-aide="VEdDalle">Effort tranchant V<sub>Ed</sub> de la dalle (kN/m)</span>
+              <input type="text" inputmode="decimal" data-champ="VEdDalle" />
+            </label>
+          </fieldset>
+
+          <fieldset data-groupe="tranchant">
+            <legend data-aide="cisaillement">Effort tranchant</legend>
+            <label>
+              <span data-aide="tranchant">Vérifier le tranchant</span>
+              <select data-champ="tranchant">
+                <option value="oui">Oui</option>
+                <option value="non">Non</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="Asw">Aire d’un cadre A<sub>sw</sub> (mm²)</span>
+              <input type="text" inputmode="decimal" data-champ="Asw" />
+            </label>
+            <label>
+              <span data-aide="sCadres">Espacement des cadres s (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="sCadres" />
+            </label>
+            <label>
+              <span data-aide="fywk">Acier des cadres f<sub>ywk</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="fywk" />
+            </label>
+            <label>
+              <span data-aide="systeme">Système</span>
+              <select data-champ="systeme">
+                <option value="ouvert">En U (ouvert)</option>
+                <option value="ferme">Fermé (enveloppe)</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="disposition">Disposition</span>
+              <select data-champ="disposition">
+                <option value="discret">Bandes discrètes</option>
+                <option value="continu">Tissu continu</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="sfT">Entraxe des bandes s<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="sfT" />
+            </label>
+            <label>
+              <span data-aide="alphaF">Angle des fibres α<sub>f</sub> (°)</span>
+              <input type="text" inputmode="decimal" data-champ="alphaF" />
+            </label>
+            <label>
+              <span data-aide="hf">Hauteur collée h<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="hf" />
+            </label>
+            <label>
+              <span data-aide="rc">Rayon d’arrondi r<sub>c</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="rc" />
+            </label>
+            <label>
+              <span data-aide="EfT">Module du tissu E<sub>f</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="EfT" />
+            </label>
+            <label>
+              <span data-aide="ffukT">Résistance du tissu f<sub>fuk</sub> (MPa)</span>
+              <input type="text" inputmode="decimal" data-champ="ffukT" />
+            </label>
+            <label>
+              <span data-aide="bfT">Largeur d’une bande b<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="bfT" />
+            </label>
+            <label>
+              <span data-aide="tfT">Épaisseur du tissu t<sub>f</sub> (mm)</span>
+              <input type="text" inputmode="decimal" data-champ="tfT" />
+            </label>
+            <label>
+              <span data-aide="nfT">Couches du tissu n<sub>f</sub></span>
+              <input type="text" inputmode="decimal" data-champ="nfT" />
+            </label>
+            <label>
+              <span data-aide="VEd">Effort tranchant V<sub>Ed</sub> (kN)</span>
+              <input type="text" inputmode="decimal" data-champ="VEd" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend data-aide="elevation">Élévation (dessin)</legend>
+            <label>
+              <span data-aide="L">Portée L (m)</span>
+              <input type="text" inputmode="decimal" data-champ="L" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Recherche de variantes</legend>
+            <label>
+              <span data-aide="varNombres">Valeurs de n, flexion</span>
+              <input type="text" data-champ="varNombres" />
+            </label>
+            <div data-groupe="dalle">
+              <label>
+                <span data-aide="varEntraxes">Entraxes s<sub>f</sub> testés (mm)</span>
+                <input type="text" data-champ="varEntraxes" />
+              </label>
+            </div>
+            <label>
+              <span data-aide="varCritere">Critère, flexion</span>
+              <select data-champ="varCritere">
+                <option value="matiere">Matière</option>
+                <option value="marge">Marge</option>
+                <option value="couches">Nombre de couches</option>
+                <option value="cout">Coût</option>
+              </select>
+            </label>
+            <label>
+              <span data-aide="varCout">Coût du produit courant (€/m)</span>
+              <input type="text" inputmode="decimal" data-champ="varCout" />
+            </label>
+            <label>
+              <span data-aide="varCouchesT">Couches de tissu testées, tranchant</span>
+              <input type="text" data-champ="varCouchesT" />
+            </label>
+            <label>
+              <span data-aide="varLargeursT">Largeurs b<sub>f</sub> des bandes testées (mm)</span>
+              <input type="text" data-champ="varLargeursT" />
+            </label>
+            <label>
+              <span data-aide="varEntraxesT">Entraxes s<sub>f</sub> des bandes testés (mm)</span>
+              <input type="text" data-champ="varEntraxesT" />
+            </label>
+            <label>
+              <span data-aide="varAnglesT">Angles α testés (°)</span>
+              <input type="text" data-champ="varAnglesT" />
+            </label>
+            <label>
+              <span data-aide="varCritereT">Critère, tranchant</span>
+              <select data-champ="varCritereT">
+                <option value="matiere">Matière</option>
+                <option value="marge">Marge</option>
+                <option value="couches">Nombre de couches</option>
+              </select>
+            </label>
+            <button type="button" data-action="rechercher-variantes">Rechercher les variantes</button>
+            <div data-role="variantes"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cartouche</legend>
+            <label><span>Projet</span><input type="text" data-role="projet" /></label>
+            <label><span>Élément</span><input type="text" data-role="element" /></label>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="colonne">
+        <section aria-label="Résultats">
+          <h2>Résultats</h2>
+          <div class="verdicts" data-role="verdicts"></div>
+          <div data-role="volets"></div>
+        </section>
+
+        <section aria-label="Dessins">
+          <h2>Dessins</h2>
+
+          <figure class="figure">
+            <div data-role="coupe"></div>
+            <figcaption>
+              Coupe et état à l’ELU sous M<sub>Rd</sub>. La couche collée gouverne quand sa déformation propre
+              atteint ε<sub>fud</sub> avant que le béton n’atteigne ε<sub>cu2</sub> = 3,5 ‰. ε<sub>0</sub> est la
+              déformation du support déjà présente au collage.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <div data-role="elevation"></div>
+            <figcaption>
+              Élévation : M<sub>Ed</sub> comparé à M<sub>Rd</sub> avant et après renfort. Le renfort est
+              nécessaire là où M<sub>Ed</sub> dépasse M<sub>Rd0</sub> ; la lamelle s’arrête à la section d’ancrage.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <div data-role="tranchant"></div>
+            <figcaption>
+              Effort tranchant (J.8.2.3) : élévation partielle, bandes de tissu collées en U ou continues sur h<sub>f</sub>.
+              Absent pour une dalle.
+            </figcaption>
+          </figure>
+
+          <details class="deriv">
+            <summary>Dessins des phases suivantes (esquisses)</summary>
+            <div class="figures-a-venir">
+              <figure class="figure">
+                <svg viewBox="0 0 220 130" role="img" aria-label="Confinement d’un poteau et diagramme N-M">
+                  <rect class="matiere" x="12" y="15" width="90" height="90" rx="12" />
+                  <rect class="composite" x="9" y="12" width="96" height="96" rx="14" fill-opacity="0" />
+                  <path class="repere" d="M24,15 Q57,45 90,15 M102,27 Q72,60 102,93 M90,105 Q57,75 24,105 M12,93 Q42,60 12,27" />
+                  <text class="etiquette" x="20" y="122">r<tspan dy="3" font-size="8">c</tspan></text>
+                  <line class="cote" x1="125" y1="115" x2="210" y2="115" />
+                  <line class="cote" x1="130" y1="10" x2="130" y2="120" />
+                  <path class="repere" d="M130,20 Q190,60 130,110" />
+                  <path class="compression" d="M130,12 Q205,60 130,110" />
+                  <text class="etiquette" x="170" y="30">N-M</text>
+                </svg>
+                <figcaption>Confinement (phase 5) : congé r<sub>c</sub>, zone confinée, N-M avant et après.</figcaption>
+              </figure>
+              <figure class="figure">
+                <svg viewBox="0 0 220 130" role="img" aria-label="Stratigraphie d’un renfort FRCM">
+                  <rect class="matiere" x="10" y="70" width="200" height="45" />
+                  <rect class="mortier" x="10" y="40" width="200" height="30" />
+                  <line class="treillis" x1="10" y1="55" x2="210" y2="55" />
+                  <text class="etiquette" x="14" y="34">mortier</text>
+                  <text class="etiquette" x="120" y="51">treillis</text>
+                  <text class="etiquette" x="14" y="98">béton support</text>
+                </svg>
+                <figcaption>FRCM (phase 6) : treillis noyé dans une matrice de mortier.</figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+
+        <section aria-label="Catalogue">
+          <h2>Catalogue des produits</h2>
+          <div class="filtres">
+            <label>Fibre
+              <select data-filtre="fibre">
+                <option value="">Toutes</option>
+                <option value="carbone">Carbone</option>
+                <option value="verre">Verre</option>
+                <option value="aramide">Aramide</option>
+              </select>
+            </label>
+            <label>Forme
+              <select data-filtre="forme">
+                <option value="">Toutes</option>
+                <option value="lamelle">Lamelle</option>
+                <option value="tissu">Tissu</option>
+              </select>
+            </label>
+            <label>Statut
+              <select data-filtre="statut">
+                <option value="">Tous</option>
+                <option value="sourcee">Valeurs sourcées</option>
+                <option value="a-saisir">À saisir</option>
+              </select>
+            </label>
+          </div>
+          <div class="defile">
+            <table class="catalogue">
+              <thead>
+                <tr>
+                  <th data-aide="cat-produit">Produit</th>
+                  <th>Fibre</th>
+                  <th>Forme</th>
+                  <th data-aide="cat-Ef">E<sub>f</sub> (GPa)</th>
+                  <th data-aide="cat-ffuk">f<sub>fuk</sub> (MPa)</th>
+                  <th>t<sub>f</sub> (mm)</th>
+                  <th data-aide="cat-source">Source</th>
+                  <th data-aide="cat-statut">Statut</th>
+                </tr>
+              </thead>
+              <tbody data-role="catalogue"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Une entrée « à saisir » ne peut pas être calculée : le verdict dit pourquoi. Un produit saisi
+            librement est marqué « saisi par l’utilisateur » dans la note.
+          </p>
+        </section>
+
+        <section id="exports" aria-label="Exports">
+          <h2>Exports</h2>
+          <div class="boutons">
+            <button type="button" data-action="exporter-note">Note de calcul</button>
+            <button type="button" data-action="exporter-coupe">Coupe SVG</button>
+            <button type="button" data-action="exporter-elevation">Élévation SVG</button>
+            <button type="button" data-action="exporter-tranchant">Tranchant SVG</button>
+            <button type="button" data-action="exporter-csv">CSV</button>
+            <button type="button" data-action="exporter-xlsx">Classeur Excel</button>
+            <button type="button" data-action="enregistrer">Enregistrer</button>
+            <button type="button" data-action="ouvrir-fichier">Ouvrir</button>
+            <input type="file" accept="application/json,.json" data-role="ouvrir" hidden />
+            <button type="button" data-action="modele-ia">Modèle JSON pour une IA</button>
+            <button type="button" data-action="tutoriel-ia">Tutoriel IA</button>
+          </div>
+          <p class="note">
+            Le classeur reprend les données, les formules de l’annexe J et les résultats par vérification.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 henri421, tous droits réservés : usage personnel et enseignement ; usage professionnel sur autorisation. Sans garantie. L’outil constate ; il ne prescrit rien.</p>
+    </footer>
+
+  </body>
+</html>
